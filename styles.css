@@ -1,0 +1,112 @@
+:root {
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --ink: #222;
+    --grid: #cfd3dc;
+    --accent: #1f6feb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans";
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.container {
+    max-width: 900px;
+    margin: 32px auto 64px;
+    padding: 0 16px;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 1.6rem;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.seed {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--card);
+    padding: 8px 10px;
+    border: 1px solid #e7e9ee;
+    border-radius: 10px;
+}
+
+.seed input {
+    width: 100px;
+    padding: 6px 8px;
+    border: 1px solid #d7dbe5;
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px 14px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+button:hover { filter: brightness(1.05); }
+
+.meta {
+    margin: 4px 0 10px;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+.board {
+    background: var(--card);
+    border: 1px solid #e5e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(3, 64px);
+    gap: 0;
+    overflow: hidden;
+}
+
+.cell {
+    border: 1px solid var(--grid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    min-width: 0;
+}
+
+.cell.empty {
+    background: #fafbfe;
+    color: #98a2b3;
+    font-weight: 500;
+}
+
+.nota {
+    margin-top: 10px;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* Impresión */
+@media print {
+    body { background: white; }
+    .controls, .nota, .meta { display: none; }
+    .container { margin: 0; max-width: none; }
+    .board { border: 1px solid #000; page-break-inside: avoid; }
+    .cell { border-color: #000; }
+}
